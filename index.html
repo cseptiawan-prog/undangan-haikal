@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Walimatul Khitan - Haikal Altaf Aliyasa</title>
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat ikon Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Memuat font Inter, Amiri (kaligrafi & Arab), dan Cormorant Garamond (serif elegan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Konfigurasi palet warna hijau zamrud dan emas pada Tailwind CSS
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#0a4434',
+                            950: '#06261d',
+                        },
+                        gold: {
+                            100: '#fbf5e0',
+                            200: '#f5e6b3',
+                            300: '#edd27c',
+                            400: '#e2bc4b',
+                            500: '#d4af37',
+                            600: '#b89122',
+                            700: '#927017',
+                        },
+                        cream: '#fdfbf5',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* Pola geometris Islami lembut untuk latar belakang sampul dan aksen */
+        .islamic-pattern {
+            background-color: #073327;
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.14) 1.25px, transparent 1.25px),
+                radial-gradient(rgba(237, 210, 124, 0.08) 1.25px, #073327 1.25px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Bingkai kubah Islami untuk foto profil */
+        .islamic-arch {
+            border-top-left-radius: 9999px;
+            border-top-right-radius: 9999px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        /* Efek kilau bingkai emas */
+        .gold-ring-glow {
+            box-shadow:
+                0 14px 32px -8px rgba(0, 0, 0, 0.45),
+                0 0 0 3px rgba(212, 175, 55, 0.45),
+                0 0 24px rgba(212, 175, 55, 0.22);
+        }
+
+        /* Animasi rotasi piringan musik saat aktif */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 6s linear infinite;
+        }
+
+        /* Animasi bar equalizer mini */
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-playing .eq-bar-1 { animation: eqBounce 0.7s ease-in-out infinite; }
+        .eq-playing .eq-bar-2 { animation: eqBounce 0.55s ease-in-out 0.15s infinite; }
+        .eq-playing .eq-bar-3 { animation: eqBounce 0.8s ease-in-out 0.3s infinite; }
+
+        /* Memastikan elemen interaktif bebas dari blokir klik/sentuh */
+        button,
+        label[for],
+        a[href],
+        input,
+        select,
+        textarea {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="bg-cream text-emerald-950 font-sans antialiased selection:bg-gold-300 selection:text-emerald-950 overflow-x-hidden">
+
+    <!-- ==================== KONTROL MUSIK POJOK KANAN ATAS ==================== -->
+    <header id="top-music-bar" class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 flex items-center gap-1.5 bg-emerald-950/95 backdrop-blur-md border border-gold-400/60 rounded-full p-1.5 shadow-2xl">
+        <button id="header-play-btn"
+                type="button"
+                onclick="toggleMusic()"
+                aria-label="Putar atau jeda musik latar"
+                class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-emerald-900 hover:bg-emerald-800 text-gold-300 transition active:scale-95 cursor-pointer">
+            <span id="music-disc" class="w-7 h-7 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-emerald-950 flex items-center justify-center shadow">
+                <i data-lucide="disc-3" class="w-4 h-4"></i>
+            </span>
+            <span id="music-eq" class="flex items-end gap-[2px] h-4 w-3 justify-center">
+                <span class="eq-bar-1 w-[2.5px] h-1 bg-gold-400 rounded-full"></span>
+                <span class="eq-bar-2 w-[2.5px] h-2 bg-gold-300 rounded-full"></span>
+                <span class="eq-bar-3 w-[2.5px] h-1.5 bg-gold-400 rounded-full"></span>
+            </span>
+            <span id="header-music-label" class="text-xs font-semibold text-gold-200">Putar</span>
+        </button>
+
+        <button id="header-music-settings-btn"
+                type="button"
+                onclick="openMusicModal()"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500/20 hover:bg-gold-500/35 text-gold-200 border border-gold-400/50 text-xs font-bold transition active:scale-95 cursor-pointer">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-gold-300"></i>
+            <span>Musik</span>
+        </button>
+    </header>
+
+    <!-- Elemen audio tersembunyi untuk lagu unggahan pengguna -->
+    <audio id="user-audio-element" loop preload="auto" playsinline></audio>
+
+    <!-- Input file tersembunyi yang diaktifkan melalui elemen <label for="..."> -->
+    <input id="photo-file-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event)">
+    <input id="audio-file-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" class="hidden" onchange="handleAudioFileChange(event)">
+
+    <!-- ==================== SAMPUL PEMBUKA (COVER) ==================== -->
+    <section id="cover-screen" class="min-h-screen w-full islamic-pattern text-cream flex flex-col items-center justify-center px-4 py-16 relative">
+        <!-- Bingkai tipis emas di bagian dalam layar -->
+        <div class="w-full max-w-xl mx-auto rounded-3xl border border-gold-400/35 bg-emerald-950/65 backdrop-blur-sm px-5 py-8 sm:px-8 sm:py-10 text-center shadow-2xl">
+            <!-- Kaligrafi Bismillah -->
+            <p class="font-arabic text-2xl sm:text-3xl text-gold-300 mb-3 tracking-wide" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+            </p>
+
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold-300/90 font-semibold mb-5">
+                Undangan Walimatul Khitan
+            </p>
+
+            <!-- Foto Profil Ananda Haikal Altaf Aliyasa pada Sampul -->
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-4">
+                <div class="w-full h-full rounded-full p-1 bg-gradient-to-b from-gold-300 via-gold-500 to-gold-700 gold-ring-glow">
+                    <img id="cover-photo-img"
+                         src=""
+                         alt="Ilustrasi Potret Haikal Altaf Aliyasa"
+                         class="w-full h-full rounded-full object-cover object-top bg-emerald-900">
+                </div>
+            </div>
+
+            <!-- Tombol Ganti Foto Cepat di Sampul -->
+            <div class="mb-5 flex items-center justify-center">
+                <button type="button"
+                        onclick="openPhotoModal()"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-900/90 hover:bg-emerald-800 text-gold-200 border border-gold-400/55 text-xs font-semibold shadow transition active:scale-95 cursor-pointer">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Ganti Foto</span>
+                </button>
+            </div>
+
+            <!-- Nama Anak & Orang Tua -->
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-gold-200 leading-tight mb-2">
+                Haikal Altaf Aliyasa
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mb-6">
+                Putra dari <span class="font-semibold text-gold-200">Fakihusman Aliyasa</span> &amp; <span class="font-semibold text-gold-200">Tati Susanti</span>
+            </p>
+
+            <!-- Sapaan Tamu Otomatis dari Parameter URL (?to=Nama+Tamu) -->
+            <div class="max-w-md mx-auto mb-7 rounded-2xl bg-emerald-900/65 border border-gold-400/35 px-4 py-4">
+                <p class="text-[11px] uppercase tracking-wider text-gold-300/80 mb-1">
+                    Kepada Yth. Bapak/Ibu/Saudara/i
+                </p>
+                <p id="guest-name-display" class="font-serif text-xl sm:text-2xl font-bold text-white break-words">
+                    Tamu Undangan
+                </p>
+                <p class="text-[11px] text-emerald-200/75 mt-1">
+                    Mohon maaf apabila terdapat kesalahan penulisan nama atau gelar
+                </p>
+            </div>
+
+            <!-- Tombol Utama Buka Undangan (Membuka Halaman Utama & Memulai Musik Latar) -->
+            <button id="open-invitation-btn"
+                    type="button"
+                    onclick="openInvitation()"
+                    class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-emerald-950 font-bold text-sm sm:text-base shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                <i data-lucide="mail-open" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span>Buka Undangan</span>
+            </button>
+
+            <p class="text-xs text-gold-200/80 mt-6 tracking-wide">
+                Jumat, 8 Januari 2027 • Pukul 10.00 WIB
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== HALAMAN UTAMA UNDANGAN ==================== -->
+    <main id="main-invitation" class="hidden w-full pb-20">
+        <!-- Bilah Navigasi Ringkas di Bagian Atas (Responsif & Bebas Tabrakan dengan Widget Musik) -->
+        <nav class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-gold-400/30 text-cream">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-14 pb-2.5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1 sm:gap-2 text-xs font-medium">
+                    <a href="#profil-section" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-900 hover:text-gold-300 transition">Profil</a>
+                    <a href="#acara-section" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-900 hover:text-gold-300 transition">Waktu &amp; Lokasi</a>
+                    <a href="#hadiah-section" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-900 hover:text-gold-300 transition">Amplop</a>
+                    <a href="#rsvp-section" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-900 hover:text-gold-300 transition">Ucapan &amp; RSVP</a>
+                </div>
+                <div class="flex items-center gap-1.5 sm:pr-36">
+                    <button type="button"
+                            onclick="openShareModal()"
+                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 text-gold-200 border border-gold-400/40 text-xs font-semibold cursor-pointer">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        <span>Link Tamu</span>
+                    </button>
+                    <button type="button"
+                            onclick="downloadInvitationHtml()"
+                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-bold cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Unduh HTML</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 1. BAGIAN PROFIL ANANDA & SALAM PEMBUKA -->
+        <section id="profil-section" class="max-w-3xl mx-auto px-4 pt-10 pb-12">
+            <div class="rounded-3xl bg-white border border-gold-400/45 shadow-xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <p class="font-arabic text-2xl sm:text-3xl text-emerald-800 mb-2" dir="rtl" lang="ar">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                </p>
+                <p class="font-serif italic text-xl sm:text-2xl text-emerald-900 font-semibold mb-4">
+                    Assalamu'alaikum Warahmatullahi Wabarakatuh
+                </p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto mb-7">
+                    Dengan memohon rahmat dan ridha Allah Subhanahu wa Ta'ala, kami bermaksud menyelenggarakan acara syukuran khitanan putra tercinta kami:
+                </p>
+
+                <!-- Foto Profil Utama dalam Bingkai Kubah Islami -->
+                <div class="relative w-40 h-52 sm:w-44 sm:h-56 mx-auto mb-4">
+                    <div class="w-full h-full islamic-arch p-1 bg-gradient-to-b from-gold-300 via-gold-500 to-emerald-800 gold-ring-glow">
+                        <img id="main-photo-img"
+                             src=""
+                             alt="Foto Profil Haikal Altaf Aliyasa"
+                             class="w-full h-full islamic-arch object-cover object-top bg-emerald-900">
+                    </div>
+                </div>
+
+                <!-- Tombol Ganti Foto & Unduh HTML -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+                    <button type="button"
+                            onclick="openPhotoModal()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-200 border border-gold-400/50 text-xs font-bold shadow transition active:scale-95 cursor-pointer">
+                        <i data-lucide="camera" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>Ganti Foto</span>
+                    </button>
+                    <button type="button"
+                            onclick="downloadInvitationHtml()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-100 hover:bg-gold-200 text-emerald-950 border border-gold-500/60 text-xs font-bold shadow transition active:scale-95 cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-gold-700"></i>
+                        <span>Unduh HTML</span>
+                    </button>
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950 mb-2">
+                    Haikal Altaf Aliyasa
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mb-1">
+                    Putra dari Bapak &amp; Ibu:
+                </p>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-emerald-850">
+                    Fakihusman Aliyasa &amp; Tati Susanti
+                </p>
+
+                <div class="mt-6 pt-5 border-t border-gold-400/30 text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+                    Semoga ananda tumbuh menjadi anak yang shalih, berbakti kepada kedua orang tua, berilmu bermanfaat, serta senantiasa dalam lindungan Allah SWT.
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BAGIAN WAKTU, COUNTDOWN & LOKASI ACARA -->
+        <section id="acara-section" class="max-w-3xl mx-auto px-4 py-6">
+            <div class="rounded-3xl bg-emerald-950 text-cream border border-gold-400/45 shadow-xl p-6 sm:p-10 text-center">
+                <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-gold-300 font-semibold mb-2">
+                    Waktu &amp; Tempat Acara
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-gold-200 mb-6">
+                    Catat Tanggalnya
+                </h2>
+
+                <!-- Hitung Mundur (Countdown) ke 8 Januari 2027 Pukul 10:00 WIB -->
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto mb-8">
+                    <div class="rounded-2xl bg-emerald-900/90 border border-gold-400/40 p-3 sm:p-4">
+                        <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</div>
+                        <div class="text-[11px] sm:text-xs text-emerald-100/80 mt-1">Hari</div>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-900/90 border border-gold-400/40 p-3 sm:p-4">
+                        <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</div>
+                        <div class="text-[11px] sm:text-xs text-emerald-100/80 mt-1">Jam</div>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-900/90 border border-gold-400/40 p-3 sm:p-4">
+                        <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</div>
+                        <div class="text-[11px] sm:text-xs text-emerald-100/80 mt-1">Menit</div>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-900/90 border border-gold-400/40 p-3 sm:p-4">
+                        <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</div>
+                        <div class="text-[11px] sm:text-xs text-emerald-100/80 mt-1">Detik</div>
+                    </div>
+                </div>
+
+                <!-- Detail Hari, Tanggal, Jam & Lokasi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left bg-emerald-900/55 border border-gold-400/30 rounded-2xl p-5 sm:p-6 mb-7">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-300 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Hari, Tanggal &amp; Waktu</p>
+                            <p class="font-semibold text-white text-sm sm:text-base mt-0.5">Jumat, 8 Januari 2027</p>
+                            <p class="text-xs sm:text-sm text-emerald-100/90">Pukul 10.00 WIB s.d. Selesai</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-300 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Lokasi Acara</p>
+                            <p class="text-xs sm:text-sm text-emerald-50 leading-relaxed mt-0.5">
+                                Perumahan Tangerang Kencana Residence, blok A1 D11 Jalan Pembangunan IV RT.004/RW.004, Karang Sari, Neglasari
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Simpan ke Google Calendar & Buka Google Maps -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatul+Khitan+Haikal+Altaf+Aliyasa&dates=20270108T030000Z/20270108T070000Z&details=Acara+Walimatul+Khitan+ananda+Haikal+Altaf+Aliyasa,+putra+Bapak+Fakihusman+Aliyasa+%26+Ibu+Tati+Susanti.&location=Perumahan+Tangerang+Kencana+Residence,+blok+A1+D11+Jalan+Pembangunan+IV+RT.004%2FRW.004,+Karang+Sari,+Neglasari"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>Simpan ke Google Calendar</span>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/PTPK3HhYPaxJLUnG9"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-gold-200 border border-gold-400/50 font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                        <i data-lucide="navigation" class="w-4 h-4 text-gold-300"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BAGIAN AMPLOP DIGITAL / HADIAH -->
+        <section id="hadiah-section" class="max-w-3xl mx-auto px-4 pt-8 pb-6">
+            <div class="rounded-3xl bg-white border border-gold-400/45 shadow-xl p-6 sm:p-10 text-center">
+                <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-gold-700 font-semibold mb-1">
+                    Tanda Kasih
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-emerald-950 mb-2">
+                    Amplop Digital
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mb-6">
+                    Bagi keluarga dan sahabat yang ingin mengirimkan tanda kasih atau doa restu untuk ananda Haikal Altaf Aliyasa:
+                </p>
+
+                <div class="max-w-md mx-auto rounded-2xl bg-gradient-to-br from-emerald-950 to-emerald-850 text-cream border border-gold-400/60 p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs uppercase tracking-widest text-gold-300 font-bold">Bank BCA</span>
+                        <i data-lucide="landmark" class="w-5 h-5 text-gold-300"></i>
+                    </div>
+                    <p id="rekening-number" class="font-mono text-xl sm:text-2xl font-bold tracking-wider text-white mb-1">
+                        6041120093
+                    </p>
+                    <p class="text-xs sm:text-sm text-gold-200 mb-5">
+                        a.n. Haikal Altaf Aliyasa
+                    </p>
+                    <button type="button"
+                            onclick="copyAccountNumber()"
+                            class="w-full py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Nomor Rekening</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BAGIAN BUKU TAMU / RSVP & PEMBUAT LINK TAMU WHATSAPP -->
+        <section id="rsvp-section" class="max-w-3xl mx-auto px-4 py-8">
+            <div class="rounded-3xl bg-white border border-gold-400/45 shadow-xl p-6 sm:p-10">
+                <div class="text-center mb-6">
+                    <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-gold-700 font-semibold mb-1">
+                        Konfirmasi &amp; Doa
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-emerald-950">
+                        Buku Tamu &amp; Ucapan
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Sampaikan konfirmasi kehadiran serta doa terbaik untuk ananda Haikal.
+                    </p>
+                </div>
+
+                <!-- Formulir RSVP & Ucapan -->
+                <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-4 mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="rsvp-name" class="block text-xs font-bold text-emerald-950 mb-1.5">Nama Lengkap</label>
+                            <input id="rsvp-name"
+                                   type="text"
+                                   required
+                                   placeholder="Contoh: Budi Santoso"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-700 text-sm text-emerald-950">
+                        </div>
+                        <div>
+                            <label for="rsvp-status" class="block text-xs font-bold text-emerald-950 mb-1.5">Konfirmasi Kehadiran</label>
+                            <select id="rsvp-status"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-700 text-sm text-emerald-950 bg-white">
+                                <option value="Hadir">Insya Allah Hadir</option>
+                                <option value="Ragu-ragu">Masih Menyesuaikan</option>
+                                <option value="Tidak Hadir">Berhalangan Hadir (Kirim Doa)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-message" class="block text-xs font-bold text-emerald-950 mb-1.5">Ucapan &amp; Doa</label>
+                        <textarea id="rsvp-message"
+                                  rows="3"
+                                  required
+                                  placeholder="Tulis ucapan dan doa untuk Haikal Altaf Aliyasa..."
+                                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-700 text-sm text-emerald-950"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-200 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow transition active:scale-95 cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                        <span>Kirim Ucapan</span>
+                    </button>
+                </form>
+
+                <!-- Daftar Ucapan Tamu -->
+                <div id="guestbook-list" class="space-y-3 border-t border-slate-100 pt-6"></div>
+
+                <!-- Kotak Pembuat Link Tamu WhatsApp (?to=...) -->
+                <div class="mt-8 pt-6 border-t border-gold-400/35 bg-cream rounded-2xl p-5 border">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                        <div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-emerald-950">
+                                Pembuat Link Undangan Tamu WhatsApp
+                            </h3>
+                            <p class="text-xs text-slate-600">
+                                Masukkan nama tamu untuk membuat tautan otomatis dengan parameter <code class="text-emerald-900 font-semibold">?to=...</code>
+                            </p>
+                        </div>
+                        <button type="button"
+                                onclick="openShareModal()"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-200 text-xs font-bold shrink-0 cursor-pointer">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5 text-gold-400"></i>
+                            <span>Buka Generator</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Penutup & Salam -->
+        <footer class="max-w-3xl mx-auto px-4 pt-4 text-center">
+            <p class="font-serif italic text-xl sm:text-2xl text-emerald-900 font-semibold mb-2">
+                Wassalamu'alaikum Warahmatullahi Wabarakatuh
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Keluarga Besar Bapak Fakihusman Aliyasa &amp; Ibu Tati Susanti
+            </p>
+        </footer>
+    </main>
+
+    <!-- ==================== MODAL GANTI FOTO (PRESET ILUSTRASI & UNGGAH GALERI) ==================== -->
+    <div id="photo-modal" class="fixed inset-0 z-50 bg-emerald-950/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold-400/50 my-auto text-left">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-emerald-950">Ganti Foto Profil</h3>
+                    <p class="text-xs text-slate-500">Pilih ilustrasi preset atau unggah foto dari galeri</p>
+                </div>
+                <button type="button"
+                        onclick="closePhotoModal()"
+                        aria-label="Tutup modal foto"
+                        class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Pilihan Preset Ilustrasi SVG -->
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5">
+                1. Preset Ilustrasi Potret
+            </p>
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <button id="preset-card-blue"
+                        type="button"
+                        onclick="choosePresetPhoto('blue')"
+                        class="p-2.5 rounded-2xl border-2 border-emerald-800 bg-emerald-50/70 text-left transition cursor-pointer">
+                    <img id="preset-thumb-blue"
+                         src=""
+                         alt="Preset Koko Biru Batik"
+                         class="w-full h-32 object-cover object-top rounded-xl mb-2 bg-emerald-900">
+                    <span class="block text-xs font-bold text-emerald-950">Koko Biru &amp; Batik</span>
+                </button>
+
+                <button id="preset-card-gold"
+                        type="button"
+                        onclick="choosePresetPhoto('gold')"
+                        class="p-2.5 rounded-2xl border-2 border-slate-200 hover:border-emerald-700 bg-white text-left transition cursor-pointer">
+                    <img id="preset-thumb-gold"
+                         src=""
+                         alt="Preset Koko Putih Emas"
+                         class="w-full h-32 object-cover object-top rounded-xl mb-2 bg-emerald-900">
+                    <span class="block text-xs font-bold text-emerald-950">Koko Putih &amp; Emas</span>
+                </button>
+            </div>
+
+            <!-- Unggah Foto dari Galeri HP / Komputer -->
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
+                2. Unggah Foto dari Galeri / Perangkat
+            </p>
+            <label for="photo-file-input"
+                   class="w-full py-3.5 px-4 rounded-2xl border-2 border-dashed border-gold-500/80 bg-gold-100/60 hover:bg-gold-100 text-emerald-950 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+                <i data-lucide="image-plus" class="w-4 h-4 text-gold-700"></i>
+                <span>Pilih Foto dari Galeri</span>
+            </label>
+            <p id="photo-feedback-text" class="text-[11px] text-slate-500 mt-2 text-center">
+                Foto dikompresi otomatis &amp; disimpan ke memori undangan.
+            </p>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2.5">
+                <button type="button"
+                        onclick="downloadInvitationHtml()"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-gold-100 hover:bg-gold-200 text-emerald-950 border border-gold-500/60 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-gold-700"></i>
+                    <span>Unduh HTML</span>
+                </button>
+                <button type="button"
+                        onclick="closePhotoModal()"
+                        class="py-2.5 px-5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENGATURAN MUSIK ==================== -->
+    <div id="music-modal" class="fixed inset-0 z-50 bg-emerald-950/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold-400/50 my-auto text-left">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-emerald-950">Pengaturan Musik</h3>
+                    <p class="text-xs text-slate-500">Pilih melodi Islami atau unggah file audio sendiri</p>
+                </div>
+                <button type="button"
+                        onclick="closeMusicModal()"
+                        aria-label="Tutup pengaturan musik"
+                        class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Kontrol Putar / Jeda & Status Lagu Aktif -->
+            <div class="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-700 block">Lagu Aktif</span>
+                    <p id="modal-active-track-name" class="text-xs sm:text-sm font-bold text-emerald-950 truncate">
+                        Shalawat Thala'al Badru
+                    </p>
+                </div>
+                <button id="modal-toggle-music-btn"
+                        type="button"
+                        onclick="toggleMusic()"
+                        class="px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-300 text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    <span id="modal-toggle-music-label">Putar</span>
+                </button>
+            </div>
+
+            <!-- 3 Pilihan Melodi Islami Berbasis Web Audio API -->
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5">
+                1. Melodi Islami Bawaan
+            </p>
+            <div class="space-y-2 mb-5">
+                <button id="track-option-badru"
+                        type="button"
+                        onclick="selectBuiltinMelody('badru')"
+                        class="w-full p-3.5 rounded-2xl border-2 border-emerald-800 bg-emerald-50 text-left flex items-center justify-between gap-2 transition cursor-pointer">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-emerald-950">Shalawat Thala'al Badru</p>
+                        <p class="text-[11px] text-slate-500">Melodi klasik lembut dengan nuansa syahdu</p>
+                    </div>
+                    <span id="badge-badru" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-900 text-gold-300">Dipilih</span>
+                </button>
+
+                <button id="track-option-hijaz"
+                        type="button"
+                        onclick="selectBuiltinMelody('hijaz')"
+                        class="w-full p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left flex items-center justify-between gap-2 transition cursor-pointer">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-emerald-950">Nuansa Islami Hijaz</p>
+                        <p class="text-[11px] text-slate-500">Tangga nada Timur Tengah yang tenang &amp; hangat</p>
+                    </div>
+                    <span id="badge-hijaz" class="hidden text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-900 text-gold-300">Dipilih</span>
+                </button>
+
+                <button id="track-option-piano"
+                        type="button"
+                        onclick="selectBuiltinMelody('piano')"
+                        class="w-full p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left flex items-center justify-between gap-2 transition cursor-pointer">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-emerald-950">Melodi Piano Syukur</p>
+                        <p class="text-[11px] text-slate-500">Petikan nada piano lembut penuh ketenangan</p>
+                    </div>
+                    <span id="badge-piano" class="hidden text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-900 text-gold-300">Dipilih</span>
+                </button>
+            </div>
+
+            <!-- Unggah File Audio Sendiri (MP3 / M4A / WAV / OGG) -->
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
+                2. Unggah File Audio Sendiri (MP3 / M4A / WAV / OGG)
+            </p>
+            <label for="audio-file-input"
+                   class="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-gold-500/80 bg-gold-100/60 hover:bg-gold-100 text-emerald-950 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4 text-gold-700"></i>
+                <span>Pilih File Audio dari Perangkat</span>
+            </label>
+
+            <div id="custom-audio-summary" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <p id="custom-audio-name" class="text-xs font-bold text-emerald-950 truncate">audio.mp3</p>
+                    <p id="custom-audio-meta" class="text-[11px] text-slate-500"></p>
+                </div>
+                <button type="button"
+                        onclick="activateCustomAudio()"
+                        class="px-3 py-1.5 rounded-lg bg-emerald-900 text-gold-300 text-xs font-bold shrink-0 cursor-pointer">
+                    Putar Lagu
+                </button>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2.5">
+                <button type="button"
+                        onclick="downloadInvitationHtml()"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-gold-100 hover:bg-gold-200 text-emerald-950 border border-gold-500/60 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-gold-700"></i>
+                    <span>Unduh HTML</span>
+                </button>
+                <button type="button"
+                        onclick="closeMusicModal()"
+                        class="py-2.5 px-5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PEMBUAT LINK TAMU WHATSAPP ==================== -->
+    <div id="share-modal" class="fixed inset-0 z-50 bg-emerald-950/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold-400/50 my-auto text-left">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-emerald-950">Link Undangan Tamu</h3>
+                    <p class="text-xs text-slate-500">Buat tautan khusus dengan nama tamu di WhatsApp</p>
+                </div>
+                <button type="button"
+                        onclick="closeShareModal()"
+                        aria-label="Tutup generator link"
+                        class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="share-guest-input" class="block text-xs font-bold text-emerald-950 mb-1">Nama Tamu</label>
+                    <input id="share-guest-input"
+                           type="text"
+                           oninput="updateSharePreview()"
+                           placeholder="Contoh: Bapak Ahmad Fauzi"
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-700 text-sm text-emerald-950">
+                </div>
+
+                <div>
+                    <label for="share-link-output" class="block text-xs font-bold text-emerald-950 mb-1">Tautan Undangan (?to=...)</label>
+                    <input id="share-link-output"
+                           type="text"
+                           readonly
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button type="button"
+                            onclick="copyGuestLink()"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-gold-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>Salin Link</span>
+                    </button>
+                    <button type="button"
+                            onclick="sendGuestWhatsapp()"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>Kirim via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFIKASI ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-950 text-gold-200 border border-gold-400/60 px-4 py-2.5 rounded-full shadow-2xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+        <span id="toast-message">Berhasil</span>
+    </div>
+
+    <script>
+        // ==================== KONSTANTA DATA ACARA PERMANEN ====================
+        const EVENT_INFO = {
+            title: "Undangan Walimatul Khitan",
+            childName: "Haikal Altaf Aliyasa",
+            fatherName: "Fakihusman Aliyasa",
+            motherName: "Tati Susanti",
+            dateLabel: "Jumat, 8 Januari 2027 pukul 10.00 WIB",
+            targetIso: "2027-01-08T10:00:00+07:00",
+            location: "Perumahan Tangerang Kencana Residence, blok A1 D11 Jalan Pembangunan IV RT.004/RW.004, Karang Sari, Neglasari",
+            mapsUrl: "https://maps.app.goo.gl/PTPK3HhYPaxJLUnG9",
+            bankName: "Bank BCA",
+            accountNumber: "6041120093",
+            accountHolder: "Haikal Altaf Aliyasa"
+        };
+
+        // ==================== ILUSTRASI SVG POTRET ANAK LAKI-LAKI ====================
+        function buildPortraitSvg(shirtTheme) {
+            const isGoldTheme = shirtTheme === "gold";
+            const bgStart = isGoldTheme ? "#0d4a38" : "#c8ddd2";
+            const bgEnd = isGoldTheme ? "#06261d" : "#89ab9a";
+            const shirtMain = isGoldTheme ? "#f8fafc" : "#2563eb";
+            const shirtShade = isGoldTheme ? "#e2e8f0" : "#1d4ed8";
+            const accentColor = isGoldTheme ? "#d4af37" : "#38bdf8";
+
+            const svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" width="360" height="420">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${bgStart}"/>
+                        <stop offset="100%" stop-color="${bgEnd}"/>
+                    </linearGradient>
+                    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f4c49e"/>
+                        <stop offset="100%" stop-color="#dfa277"/>
+                    </linearGradient>
+                </defs>
+                <rect width="360" height="420" fill="url(#bgGrad)"/>
+                <circle cx="180" cy="155" r="115" fill="${accentColor}" opacity="0.14"/>
+                <!-- Leher -->
+                <rect x="158" y="196" width="44" height="42" rx="14" fill="#d99b70"/>
+                <!-- Baju Koko -->
+                <path d="M78 278 C84 244 122 232 158 228 L202 228 C238 232 276 244 282 278 L298 420 L62 420 Z" fill="${shirtMain}"/>
+                <path d="M78 278 L54 342 L92 356 L112 302 Z" fill="${shirtShade}"/>
+                <path d="M282 278 L306 342 L268 356 L248 302 Z" fill="${shirtShade}"/>
+                <!-- Panel Motif Batik / Bordir -->
+                <rect x="172" y="228" width="16" height="135" fill="${accentColor}" opacity="0.45"/>
+                <path d="M150 222 Q180 238 210 222 L206 238 Q180 252 154 238 Z" fill="${accentColor}" opacity="0.7"/>
+                <!-- Telinga -->
+                <ellipse cx="122" cy="148" rx="9" ry="15" fill="#e2a77d"/>
+                <ellipse cx="238" cy="148" rx="9" ry="15" fill="#e2a77d"/>
+                <!-- Wajah -->
+                <path d="M126 128 C126 86 234 86 234 128 C234 176 210 206 180 206 C150 206 126 176 126 128 Z" fill="url(#skinGrad)"/>
+                <!-- Rambut Rapi -->
+                <path d="M122 134 C116 104 128 72 156 65 C170 55 198 54 214 65 C238 72 246 102 238 134 C232 110 218 98 198 95 L162 95 C142 98 128 110 122 134 Z" fill="#18181b"/>
+                <!-- Alis & Mata -->
+                <path d="M144 126 Q156 121 168 125" fill="none" stroke="#27272a" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M192 125 Q204 121 216 126" fill="none" stroke="#27272a" stroke-width="2.8" stroke-linecap="round"/>
+                <ellipse cx="156" cy="137" rx="6" ry="4.5" fill="#1c1917"/>
+                <ellipse cx="204" cy="137" rx="6" ry="4.5" fill="#1c1917"/>
+                <circle cx="158" cy="135" r="1.7" fill="#ffffff"/>
+                <circle cx="206" cy="135" r="1.7" fill="#ffffff"/>
+                <!-- Hidung & Senyum -->
+                <path d="M176 153 Q180 158 184 153" fill="none" stroke="#b9774d" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M161 171 Q180 185 199 171" fill="none" stroke="#9a4e3a" stroke-width="3" stroke-linecap="round"/>
+                <!-- Tangan Salam Takzim -->
+                <path d="M180 256 C172 256 166 284 166 316 C166 332 173 340 180 340 Z" fill="#f3c5a2" stroke="#c98b63" stroke-width="1.3"/>
+                <path d="M180 256 C188 256 194 284 194 316 C194 332 187 340 180 340 Z" fill="#e5ae86" stroke="#c98b63" stroke-width="1.3"/>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+        }
+
+        const PRESET_BLUE = buildPortraitSvg("blue");
+        const PRESET_GOLD = buildPortraitSvg("gold");
+
+        // Variabel yang akan diperbarui saat mengekspor HTML lengkap
+        const EMBEDDED_PHOTO_DATA = "";
+        const EMBEDDED_PRESET_NAME = "blue";
+        const EMBEDDED_MUSIC_STATE = {
+            source: "builtin",
+            melodyId: "badru",
+            customName: "",
+            customMeta: "",
+            customUrl: ""
+        };
+
+        let activePhotoUrl = EMBEDDED_PHOTO_DATA || PRESET_BLUE;
+        let activePresetName = EMBEDDED_PRESET_NAME;
+        let musicState = { ...EMBEDDED_MUSIC_STATE };
+        let isMusicPlaying = false;
+
+        // ==================== NOTIFIKASI TOAST ====================
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            const txt = document.getElementById("toast-message");
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+            box.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+                box.classList.remove("opacity-100", "translate-y-0");
+            }, 2600);
+        }
+
+        // ==================== SAPAAN TAMU DARI URL (?to=...) ====================
+        function applyGuestGreeting() {
+            const params = new URLSearchParams(window.location.search);
+            const rawGuest = params.get("to");
+            const guestEl = document.getElementById("guest-name-display");
+            const shareInput = document.getElementById("share-guest-input");
+            if (rawGuest && rawGuest.trim() !== "") {
+                const cleanGuest = rawGuest.trim().replace(/\+/g, " ");
+                if (guestEl) guestEl.textContent = cleanGuest;
+                if (shareInput) shareInput.value = cleanGuest;
+            }
+            updateSharePreview();
+        }
+
+        // ==================== FOTO PROFIL & KOMPRESI CANVAS ====================
+        function setPhotoEverywhere(url, presetKey) {
+            activePhotoUrl = url;
+            if (presetKey !== undefined) {
+                activePresetName = presetKey;
+            }
+            const coverImg = document.getElementById("cover-photo-img");
+            const mainImg = document.getElementById("main-photo-img");
+            const thumbBlue = document.getElementById("preset-thumb-blue");
+            const thumbGold = document.getElementById("preset-thumb-gold");
+
+            if (coverImg) coverImg.src = activePhotoUrl;
+            if (mainImg) mainImg.src = activePhotoUrl;
+            if (thumbBlue) thumbBlue.src = PRESET_BLUE;
+            if (thumbGold) thumbGold.src = PRESET_GOLD;
+
+            const cardBlue = document.getElementById("preset-card-blue");
+            const cardGold = document.getElementById("preset-card-gold");
+            if (cardBlue && cardGold) {
+                if (activePresetName === "blue") {
+                    cardBlue.className = "p-2.5 rounded-2xl border-2 border-emerald-800 bg-emerald-50/70 text-left transition cursor-pointer";
+                    cardGold.className = "p-2.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left transition cursor-pointer";
+                } else if (activePresetName === "gold") {
+                    cardGold.className = "p-2.5 rounded-2xl border-2 border-emerald-800 bg-emerald-50/70 text-left transition cursor-pointer";
+                    cardBlue.className = "p-2.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left transition cursor-pointer";
+                } else {
+                    cardBlue.className = "p-2.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left transition cursor-pointer";
+                    cardGold.className = "p-2.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left transition cursor-pointer";
+                }
+            }
+        }
+
+        function initPhotoState() {
+            if (EMBEDDED_PHOTO_DATA) {
+                setPhotoEverywhere(EMBEDDED_PHOTO_DATA, EMBEDDED_PRESET_NAME || "custom");
+                return;
+            }
+            try {
+                const savedUrl = localStorage.getItem("haikal_saved_photo_url");
+                const savedPreset = localStorage.getItem("haikal_saved_photo_preset");
+                if (savedUrl) {
+                    setPhotoEverywhere(savedUrl, savedPreset || "custom");
+                    return;
+                }
+            } catch (err) {
+                console.warn("Akses localStorage foto terbatas:", err);
+            }
+            setPhotoEverywhere(PRESET_BLUE, "blue");
+        }
+
+        function openPhotoModal() {
+            const modal = document.getElementById("photo-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                lucide.createIcons();
+            }
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById("photo-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function choosePresetPhoto(presetKey) {
+            const chosen = presetKey === "gold" ? PRESET_GOLD : PRESET_BLUE;
+            setPhotoEverywhere(chosen, presetKey);
+            try {
+                localStorage.setItem("haikal_saved_photo_url", chosen);
+                localStorage.setItem("haikal_saved_photo_preset", presetKey);
+            } catch (err) {
+                console.warn("Gagal menyimpan preset foto ke localStorage:", err);
+            }
+            showToast("Foto preset berhasil diterapkan.");
+        }
+
+        function compressUploadedPhoto(dataUrl, maxDimension, quality) {
+            return new Promise((resolve) => {
+                const image = new Image();
+                image.onload = function () {
+                    let w = image.width;
+                    let h = image.height;
+                    if (w > maxDimension || h > maxDimension) {
+                        if (w >= h) {
+                            h = Math.round((h * maxDimension) / w);
+                            w = maxDimension;
+                        } else {
+                            w = Math.round((w * maxDimension) / h);
+                            h = maxDimension;
+                        }
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(image, 0, 0, w, h);
+                    try {
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    } catch (_) {
+                        resolve(dataUrl);
+                    }
+                };
+                image.onerror = function () {
+                    resolve(dataUrl);
+                };
+                image.src = dataUrl;
+            });
+        }
+
+        function handlePhotoFileChange(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                showToast("Pilih file gambar (JPG, PNG, WEBP).");
+                return;
+            }
+            const feedback = document.getElementById("photo-feedback-text");
+            if (feedback) feedback.textContent = "Memproses gambar...";
+
+            const reader = new FileReader();
+            reader.onload = async function (e) {
+                const compressed = await compressUploadedPhoto(e.target.result, 640, 0.82);
+                setPhotoEverywhere(compressed, "custom");
+                try {
+                    localStorage.setItem("haikal_saved_photo_url", compressed);
+                    localStorage.setItem("haikal_saved_photo_preset", "custom");
+                } catch (err) {
+                    console.warn("Ukuran foto terlalu besar untuk localStorage, tetap aktif di sesi:", err);
+                }
+                if (feedback) feedback.textContent = `Foto "${file.name}" berhasil dipasang.`;
+                showToast("Foto profil berhasil diperbarui.");
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        // ==================== MUSIK LATAR (WEB AUDIO API + AUDIO UNGGAHAN) ====================
+        const MELODIES = {
+            badru: {
+                title: "Shalawat Thala'al Badru",
+                tempoMs: 520,
+                notes: [293.66, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 392.00]
+            },
+            hijaz: {
+                title: "Nuansa Islami Hijaz",
+                tempoMs: 480,
+                notes: [293.66, 311.13, 392.00, 440.00, 466.16, 440.00, 392.00, 311.13]
+            },
+            piano: {
+                title: "Melodi Piano Syukur",
+                tempoMs: 560,
+                notes: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 349.23, 329.63]
+            }
+        };
+
+        let webAudioCtx = null;
+        let melodyTimer = null;
+        let melodyIndex = 0;
+
+        function ensureWebAudio() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!webAudioCtx) {
+                webAudioCtx = new Ctx();
+            }
+            if (webAudioCtx.state === "suspended") {
+                webAudioCtx.resume();
+            }
+            return webAudioCtx;
+        }
+
+        function playSoftTone(freq) {
+            const ctx = ensureWebAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.5);
+        }
+
+        function stopAllMusicEngines() {
+            if (melodyTimer) {
+                clearInterval(melodyTimer);
+                melodyTimer = null;
+            }
+            const audioEl = document.getElementById("user-audio-element");
+            if (audioEl) {
+                audioEl.pause();
+            }
+        }
+
+        function startMusicPlayback() {
+            stopAllMusicEngines();
+            isMusicPlaying = true;
+            updateMusicIndicators();
+
+            if (musicState.source === "custom" && musicState.customUrl) {
+                const audioEl = document.getElementById("user-audio-element");
+                if (audioEl) {
+                    if (audioEl.src !== musicState.customUrl) {
+                        audioEl.src = musicState.customUrl;
+                    }
+                    audioEl.play().catch((err) => {
+                        console.warn("Gagal memutar audio unggahan:", err);
+                        isMusicPlaying = false;
+                        updateMusicIndicators();
+                        showToast("Ketuk tombol Putar untuk mengaktifkan audio.");
+                    });
+                }
+                return;
+            }
+
+            const chosenMelody = MELODIES[musicState.melodyId] || MELODIES.badru;
+            melodyIndex = 0;
+            playSoftTone(chosenMelody.notes[0]);
+            melodyIndex++;
+            melodyTimer = setInterval(() => {
+                if (!isMusicPlaying || musicState.source !== "builtin") return;
+                const current = MELODIES[musicState.melodyId] || MELODIES.badru;
+                playSoftTone(current.notes[melodyIndex % current.notes.length]);
+                melodyIndex++;
+            }, chosenMelody.tempoMs);
+        }
+
+        function pauseMusicPlayback() {
+            isMusicPlaying = false;
+            stopAllMusicEngines();
+            updateMusicIndicators();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                pauseMusicPlayback();
+                showToast("Musik latar dijeda.");
+            } else {
+                startMusicPlayback();
+                showToast("Musik latar diputar.");
+            }
+        }
+
+        function selectBuiltinMelody(melodyId) {
+            if (!MELODIES[melodyId]) return;
+            musicState.source = "builtin";
+            musicState.melodyId = melodyId;
+            updateMusicIndicators();
+            startMusicPlayback();
+            showToast(`Melodi "${MELODIES[melodyId].title}" dipilih.`);
+        }
+
+        function activateCustomAudio() {
+            if (!musicState.customUrl) return;
+            musicState.source = "custom";
+            updateMusicIndicators();
+            startMusicPlayback();
+            showToast(`Memutar "${musicState.customName || "Audio Pilihan"}".`);
+        }
+
+        function handleAudioFileChange(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+                musicState.source = "custom";
+                musicState.customName = file.name;
+                musicState.customMeta = `${sizeMb} MB`;
+                musicState.customUrl = e.target.result;
+
+                const summary = document.getElementById("custom-audio-summary");
+                const nameEl = document.getElementById("custom-audio-name");
+                const metaEl = document.getElementById("custom-audio-meta");
+                if (summary) summary.classList.remove("hidden");
+                if (nameEl) nameEl.textContent = file.name;
+                if (metaEl) metaEl.textContent = `${sizeMb} MB • Siap diputar`;
+
+                updateMusicIndicators();
+                startMusicPlayback();
+                showToast(`File audio "${file.name}" berhasil dimuat.`);
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        function updateMusicIndicators() {
+            const disc = document.getElementById("music-disc");
+            const eq = document.getElementById("music-eq");
+            const headerLabel = document.getElementById("header-music-label");
+            const modalLabel = document.getElementById("modal-toggle-music-label");
+            const activeTrackName = document.getElementById("modal-active-track-name");
+
+            if (isMusicPlaying) {
+                if (disc) disc.classList.add("animate-spin-slow");
+                if (eq) eq.classList.add("eq-playing");
+                if (headerLabel) headerLabel.textContent = "Jeda";
+                if (modalLabel) modalLabel.textContent = "Jeda";
+            } else {
+                if (disc) disc.classList.remove("animate-spin-slow");
+                if (eq) eq.classList.remove("eq-playing");
+                if (headerLabel) headerLabel.textContent = "Putar";
+                if (modalLabel) modalLabel.textContent = "Putar";
+            }
+
+            if (activeTrackName) {
+                if (musicState.source === "custom" && musicState.customName) {
+                    activeTrackName.textContent = musicState.customName;
+                } else {
+                    const m = MELODIES[musicState.melodyId] || MELODIES.badru;
+                    activeTrackName.textContent = m.title;
+                }
+            }
+
+            ["badru", "hijaz", "piano"].forEach((id) => {
+                const btn = document.getElementById(`track-option-${id}`);
+                const badge = document.getElementById(`badge-${id}`);
+                const selected = musicState.source === "builtin" && musicState.melodyId === id;
+                if (btn) {
+                    btn.className = selected
+                        ? "w-full p-3.5 rounded-2xl border-2 border-emerald-800 bg-emerald-50 text-left flex items-center justify-between gap-2 transition cursor-pointer"
+                        : "w-full p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-700 bg-white text-left flex items-center justify-between gap-2 transition cursor-pointer";
+                }
+                if (badge) {
+                    badge.classList.toggle("hidden", !selected);
+                }
+            });
+
+            if (musicState.customUrl) {
+                const summary = document.getElementById("custom-audio-summary");
+                const nameEl = document.getElementById("custom-audio-name");
+                const metaEl = document.getElementById("custom-audio-meta");
+                if (summary) summary.classList.remove("hidden");
+                if (nameEl) nameEl.textContent = musicState.customName || "Audio Pilihan";
+                if (metaEl) metaEl.textContent = musicState.customMeta || "File audio";
+            }
+        }
+
+        function openMusicModal() {
+            updateMusicIndicators();
+            const modal = document.getElementById("music-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                lucide.createIcons();
+            }
+        }
+
+        function closeMusicModal() {
+            const modal = document.getElementById("music-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        // ==================== BUKA UNDANGAN ====================
+        function openInvitation() {
+            const cover = document.getElementById("cover-screen");
+            const main = document.getElementById("main-invitation");
+            if (cover) cover.classList.add("hidden");
+            if (main) main.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            startMusicPlayback();
+            lucide.createIcons();
+        }
+
+        // ==================== COUNTDOWN HITUNG MUNDUR ====================
+        function startCountdown() {
+            const targetTime = new Date(EVENT_INFO.targetIso).getTime();
+            function tick() {
+                const now = Date.now();
+                const diff = Math.max(0, targetTime - now);
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                const dEl = document.getElementById("cd-days");
+                const hEl = document.getElementById("cd-hours");
+                const mEl = document.getElementById("cd-minutes");
+                const sEl = document.getElementById("cd-seconds");
+                if (dEl) dEl.textContent = String(days).padStart(2, "0");
+                if (hEl) hEl.textContent = String(hours).padStart(2, "0");
+                if (mEl) mEl.textContent = String(minutes).padStart(2, "0");
+                if (sEl) sEl.textContent = String(seconds).padStart(2, "0");
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // ==================== SALIN REKENING ====================
+        function copyAccountNumber() {
+            const num = EVENT_INFO.accountNumber;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(num).then(() => {
+                    showToast("Nomor rekening BCA 6041120093 disalin.");
+                }).catch(() => {
+                    fallbackCopyText(num, "Nomor rekening BCA 6041120093 disalin.");
+                });
+            } else {
+                fallbackCopyText(num, "Nomor rekening BCA 6041120093 disalin.");
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg);
+            } catch (_) {
+                showToast("Gagal menyalin otomatis.");
+            }
+            document.body.removeChild(temp);
+        }
+
+        // ==================== BUKU TAMU & RSVP ====================
+        const DEFAULT_GUESTBOOK = [
+            {
+                name: "Keluarga Besar Neglasari",
+                status: "Hadir",
+                message: "Barakallahu fiikum untuk ananda Haikal Altaf Aliyasa. Semoga menjadi anak yang shalih dan membawa berkah."
+            }
+        ];
+
+        function loadGuestbook() {
+            let items = DEFAULT_GUESTBOOK;
+            try {
+                const raw = localStorage.getItem("haikal_guestbook_entries");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        items = parsed;
+                    }
+                }
+            } catch (err) {
+                console.warn("Gagal membaca buku tamu:", err);
+            }
+            renderGuestbook(items);
+        }
+
+        function renderGuestbook(items) {
+            const container = document.getElementById("guestbook-list");
+            if (!container) return;
+            container.innerHTML = items.map((entry) => {
+                const safeName = escapeHtml(entry.name);
+                const safeStatus = escapeHtml(entry.status);
+                const safeMsg = escapeHtml(entry.message);
+                return `<div class="rounded-2xl bg-cream border border-gold-400/30 p-4">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-bold text-sm text-emerald-950">${safeName}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-900 text-gold-200">${safeStatus}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${safeMsg}</p>
+                </div>`;
+            }).join("");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function handleRsvpSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("rsvp-name");
+            const statusInput = document.getElementById("rsvp-status");
+            const msgInput = document.getElementById("rsvp-message");
+
+            const name = nameInput ? nameInput.value.trim() : "";
+            const status = statusInput ? statusInput.value : "Hadir";
+            const message = msgInput ? msgInput.value.trim() : "";
+            if (!name || !message) return;
+
+            let list = [];
+            try {
+                const raw = localStorage.getItem("haikal_guestbook_entries");
+                list = raw ? JSON.parse(raw) : [...DEFAULT_GUESTBOOK];
+                if (!Array.isArray(list)) list = [...DEFAULT_GUESTBOOK];
+            } catch (_) {
+                list = [...DEFAULT_GUESTBOOK];
+            }
+
+            list.unshift({ name, status, message });
+            try {
+                localStorage.setItem("haikal_guestbook_entries", JSON.stringify(list));
+            } catch (_) {}
+
+            renderGuestbook(list);
+            if (nameInput) nameInput.value = "";
+            if (msgInput) msgInput.value = "";
+            showToast("Terima kasih, ucapan Anda telah terkirim.");
+        }
+
+        // ==================== PEMBUAT LINK TAMU WHATSAPP (?to=...) ====================
+        function openShareModal() {
+            const modal = document.getElementById("share-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                updateSharePreview();
+                lucide.createIcons();
+            }
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById("share-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function buildGuestShareUrl() {
+            const input = document.getElementById("share-guest-input");
+            const guest = input ? input.value.trim() : "";
+            const baseUrl = `${window.location.origin}${window.location.pathname}`;
+            if (!guest) return baseUrl;
+            const urlObj = new URL(baseUrl);
+            urlObj.searchParams.set("to", guest);
+            return urlObj.toString();
+        }
+
+        function updateSharePreview() {
+            const out = document.getElementById("share-link-output");
+            if (out) out.value = buildGuestShareUrl();
+        }
+
+        function copyGuestLink() {
+            const link = buildGuestShareUrl();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(link).then(() => {
+                    showToast("Tautan undangan tamu disalin.");
+                }).catch(() => {
+                    fallbackCopyText(link, "Tautan undangan tamu disalin.");
+                });
+            } else {
+                fallbackCopyText(link, "Tautan undangan tamu disalin.");
+            }
+        }
+
+        function sendGuestWhatsapp() {
+            const input = document.getElementById("share-guest-input");
+            const guest = input && input.value.trim() ? input.value.trim() : "Bapak/Ibu/Saudara/i";
+            const link = buildGuestShareUrl();
+            const text = `Assalamu'alaikum Warahmatullahi Wabarakatuh\nKepada Yth. ${guest}\n\nKami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Walimatul Khitan putra kami:\n*Haikal Altaf Aliyasa*\n(Putra Fakihusman Aliyasa & Tati Susanti)\n\nHari/Tanggal: ${EVENT_INFO.dateLabel}\nLokasi: ${EVENT_INFO.location}\n\nBuka undangan digital:\n${link}`;
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // ==================== EKSPOR FILE INDEX.HTML LENGKAP ====================
+        function downloadInvitationHtml() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                ["photo-modal", "music-modal", "share-modal"].forEach((id) => {
+                    const el = clone.querySelector("#" + id);
+                    if (el) {
+                        el.classList.add("hidden");
+                        el.classList.remove("flex");
+                    }
+                });
+
+                let serialized = "<!DOCTYPE html>\n" + clone.outerHTML;
+                serialized = serialized.replace(
+                    /const EMBEDDED_PHOTO_DATA = "[\s\S]*?";/,
+                    `const EMBEDDED_PHOTO_DATA = ${JSON.stringify(activePhotoUrl)};`
+                );
+                serialized = serialized.replace(
+                    /const EMBEDDED_PRESET_NAME = "[\s\S]*?";/,
+                    `const EMBEDDED_PRESET_NAME = ${JSON.stringify(activePresetName)};`
+                );
+                serialized = serialized.replace(
+                    /const EMBEDDED_MUSIC_STATE = \{[\s\S]*?\};/,
+                    `const EMBEDDED_MUSIC_STATE = ${JSON.stringify(musicState)};`
+                );
+
+                const blob = new Blob([serialized], { type: "text/html;charset=utf-8" });
+                const blobUrl = URL.createObjectURL(blob);
+                const anchor = document.createElement("a");
+                anchor.href = blobUrl;
+                anchor.download = "index.html";
+                document.body.appendChild(anchor);
+                anchor.click();
+                document.body.removeChild(anchor);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                showToast("File index.html berhasil diunduh.");
+            } catch (err) {
+                console.error("Gagal mengunduh index.html:", err);
+                showToast("Gagal menyiapkan file HTML.");
+            }
+        }
+
+        // ==================== INISIALISASI HALAMAN ====================
+        window.addEventListener("DOMContentLoaded", () => {
+            if (EMBEDDED_MUSIC_STATE) {
+                musicState = { ...EMBEDDED_MUSIC_STATE };
+            }
+            applyGuestGreeting();
+            initPhotoState();
+            updateMusicIndicators();
+            startCountdown();
+            loadGuestbook();
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
